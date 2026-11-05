@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.AIops-tools/network-aiops",
-  "title": "Network AIops",
-  "description": "Governed network device ops (NAPALM) \u2014 33 MCP tools with audit/undo.",
+  "title": "NAPALM / NetBox Network Operations",
+  "description": "Governed network device ops (NAPALM) — 33 MCP tools with audit/undo.",
   "repository": {
     "url": "https://github.com/AIops-tools/Network-AIops",
     "source": "github"

@@ -1,6 +1,6 @@
 {
   "id": "network-aiops",
-  "name": "Network AIops",
+  "name": "NAPALM / NetBox Network Operations",
   "description": "Governed network device ops (NAPALM) — 33 MCP tools with audit/undo.",
   "skills": [
     "./skills"
