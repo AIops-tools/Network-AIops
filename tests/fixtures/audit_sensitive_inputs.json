@@ -1,0 +1,35 @@
+{
+  "mcp": [
+    {
+      "module": "config_ops",
+      "function": "config_diff",
+      "operation": "config_diff",
+      "field": "config_text",
+      "kwargs": {
+        "config_text": "snmp-server community __PRIVATE_INPUT__ ro"
+      },
+      "guards": []
+    },
+    {
+      "module": "config_ops",
+      "function": "config_merge",
+      "operation": "config_merge",
+      "field": "config_text",
+      "kwargs": {
+        "config_text": "snmp-server community __PRIVATE_INPUT__ ro"
+      },
+      "guards": []
+    },
+    {
+      "module": "config_ops",
+      "function": "config_replace",
+      "operation": "config_replace",
+      "field": "config_text",
+      "kwargs": {
+        "config_text": "snmp-server community __PRIVATE_INPUT__ ro"
+      },
+      "guards": []
+    }
+  ],
+  "cli": []
+}

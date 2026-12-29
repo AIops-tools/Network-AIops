@@ -91,7 +91,7 @@ def config_backup(include_secrets: bool = False, target: Optional[str] = None) -
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["config_text"])
 @tool_errors("dict")
 def config_diff(
     config_text: str,
@@ -121,7 +121,7 @@ def config_diff(
 
 
 @mcp.tool()
-@governed_tool(risk_level="medium", undo=_restore_undo)
+@governed_tool(risk_level="medium", undo=_restore_undo, sensitive_params=["config_text"])
 @tool_errors("dict")
 def config_merge(
     config_text: str,
@@ -162,7 +162,7 @@ def config_merge(
 
 
 @mcp.tool()
-@governed_tool(risk_level="high", undo=_restore_undo)
+@governed_tool(risk_level="high", undo=_restore_undo, sensitive_params=["config_text"])
 @tool_errors("dict")
 def config_replace(
     config_text: str,
