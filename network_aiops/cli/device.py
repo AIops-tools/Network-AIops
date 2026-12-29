@@ -186,7 +186,9 @@ def device_environment_cmd(target: TargetOption = None) -> None:
 def device_health_cmd(target: TargetOption = None) -> None:
     """Show an aggregated health summary (facts + interfaces + environment)."""
     h = health_ops.device_health(_resolve(target))
-    status = "[green]HEALTHY[/]" if h["healthy"] else "[red]ISSUES[/]"
+    status = {True: "[green]HEALTHY[/]", False: "[red]ISSUES[/]", None: "[yellow]UNKNOWN[/]"}[
+        h["healthy"]
+    ]
     console.print(
         f"[bold]{h['name']} ({_cell(h['hostname'])}, {_cell(h['model'])})[/] — {status}"
     )

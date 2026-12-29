@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.15.5 — 2026-12-29
+
+- Report incomplete interface and hardware telemetry as unknown, retain observed faults, and distinguish an unknown CLI verdict from confirmed issues. Missing uptime and sensor states stay null.
+
 ## v0.15.4 — 2026-12-29
 
 - Declare sensitive configuration/query bodies and values at the MCP and applicable direct CLI audit call sites; new audit parameters use the existing redactor. Raw input still reaches the operation unchanged.

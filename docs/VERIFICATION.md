@@ -1,5 +1,13 @@
 # Live verification status
 
+## Response integrity — v0.15.5 (2026-12-29)
+
+Report incomplete interface and hardware telemetry as unknown, retain observed faults, and distinguish an unknown CLI verdict from confirmed issues. Missing uptime and sensor states stay null.
+
+Local regressions in `tests/test_response_integrity.py` exercise driver fixtures. No new live deployment verification is claimed. These checks cover the tested paths and do not validate every upstream response schema.
+
+References include [NAPALM getter contracts](https://napalm.readthedocs.io/en/latest/base.html). The decision to require data for a JSON read is a client contract.
+
 ## Audit input privacy — v0.15.4 (2026-12-29)
 
 - Local regressions exercise 3 MCP sensitive-field cases and 0 direct CLI cases (9 tests). Fields: `config_text`.
