@@ -5,7 +5,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "network-aiops==0.15.5",
+        "network-aiops==0.15.6",
         "network-aiops-mcp"
       ]
     }

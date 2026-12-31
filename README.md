@@ -183,7 +183,7 @@ devices:
     host: 10.0.0.1
     username: admin
     optional_args:            # passed verbatim to NAPALM (optional)
-      secret: enable-pw       # enable/secret
+      # Keep enable passwords out of this file. Use a pre-authorized account.
       port: 443
 # Optional source-of-truth:
 netbox:
@@ -191,7 +191,7 @@ netbox:
 ```
 
 Secrets are stored **encrypted** in `~/.network-aiops/secrets.enc` (Fernet/AES +
-scrypt-derived key; chmod 600) — never in config.yaml or a plaintext `.env`.
+scrypt-derived key; chmod 600). Keep credentials out of config.yaml.
 Device passwords are keyed by device name; the NetBox token uses the reserved
 name `netbox-token`:
 
@@ -200,7 +200,7 @@ network-aiops init                     # interactive wizard (recommended)
 network-aiops secret set core-sw1      # store a device password (hidden prompt)
 network-aiops secret set netbox-token  # store the NetBox API token
 network-aiops secret list              # names only — values are never printed
-network-aiops secret migrate           # import a legacy plaintext .env, then delete it
+network-aiops secret migrate           # import legacy .env and secure the renamed plaintext copy
 ```
 
 Export `NETWORK_AIOPS_MASTER_PASSWORD` to unlock the store non-interactively (MCP
@@ -210,16 +210,21 @@ allowed for key-based SSH auth.
 
 ## MCP
 
-```jsonc
+```json
 {
   "command": "network-aiops",
-  "args": ["mcp"],
-  "env": {
-    "NETWORK_AIOPS_CONFIG": "~/.network-aiops/config.yaml",
-    "NETWORK_AIOPS_MASTER_PASSWORD": "…"   // unlocks the encrypted secret store
-  }
+  "args": [
+    "mcp"
+  ]
 }
 ```
+
+If the server needs to unlock `secrets.enc`, inject `NETWORK_AIOPS_MASTER_PASSWORD`
+at launch from a secret manager or a protected launcher. Check that the MCP
+client passes it to the server. Keep the value out of client JSON, shell
+history and logs. Restrict access to the process environment and its children.
+Client settings, legacy files and backups can contain plaintext even when
+the store is encrypted. Rotate exposed credentials and secure or remove old copies.
 
 ## Audit & Safety
 

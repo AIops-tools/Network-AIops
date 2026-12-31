@@ -1,5 +1,13 @@
 # Live verification status
 
+## Deployment guidance — v0.15.6 (2026-12-31)
+
+Explain how to inject the master password at launch and protect process environments, legacy files and backups. Keep enable secrets out of YAML and protect complete device backups.
+
+Documentation review only. The examples describe deployment choices. They do not change defaults, enforce access controls or establish new live verification. Runtime and governance code are unchanged.
+
+References include [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).
+
 ## Response integrity — v0.15.5 (2026-12-29)
 
 Report incomplete interface and hardware telemetry as unknown, retain observed faults, and distinguish an unknown CLI verdict from confirmed issues. Missing uptime and sensor states stay null.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.15.6 — 2026-12-31
+
+- Explain how to inject the master password at launch and protect process environments, legacy files and backups. Keep enable secrets out of YAML and protect complete device backups.
+- Documentation and release metadata only. Runtime behavior and governance are unchanged.
+
 ## v0.15.5 — 2026-12-29
 
 - Report incomplete interface and hardware telemetry as unknown, retain observed faults, and distinguish an unknown CLI verdict from confirmed issues. Missing uptime and sensor states stay null.
